@@ -51,6 +51,7 @@
                             <field name="year" readonly="state != 'draft'"/>
                             <field name="month" readonly="state != 'draft'"/>
                             <field name="acte_depot" readonly="state != 'draft'"/>
+                            <field name="tej_block" readonly="state != 'draft'" invisible="acte_depot != '1'"/>
                             <field name="deadline_date"/>
                         </group>
                         <group string="Totaux / XML">
