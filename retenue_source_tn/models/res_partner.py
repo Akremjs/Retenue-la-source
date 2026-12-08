@@ -30,6 +30,14 @@ class ResPartner(models.Model):
         default="pm",
     )
     rs_tej_resident = fields.Boolean(string="Résident Tunisie", default=True)
+    rs_tej_cnpc = fields.Boolean(
+        string="Convention de non double imposition",
+        help="TEJ CNPC : 1 si la retenue est faite au titre d'une convention, sinon 0.",
+    )
+    rs_tej_prise_en_charge = fields.Boolean(
+        string="Retenue prise en charge",
+        help="TEJ P_Charge : 1 si la retenue est prise en charge par le déclarant, sinon 0.",
+    )
     rs_tej_activity = fields.Char(string="Activité TEJ")
     rs_tej_birth_date = fields.Date(string="Date de naissance (TEJ)")
     rs_tej_id_country_id = fields.Many2one(
