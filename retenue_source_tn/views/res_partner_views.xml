@@ -12,6 +12,8 @@
                     <field name="rs_tej_id_type"/>
                     <field name="rs_tej_category"/>
                     <field name="rs_tej_resident"/>
+                    <field name="rs_tej_cnpc"/>
+                    <field name="rs_tej_prise_en_charge"/>
                     <field name="rs_tej_activity"/>
                     <field name="rs_tej_birth_date" invisible="rs_tej_id_type not in ('2', '3', '4')"/>
                     <field name="rs_tej_id_country_id" invisible="rs_tej_id_type in ('1', '2')"/>

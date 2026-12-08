@@ -36,6 +36,15 @@ class RetenueSourceDeclaration(models.Model):
         default="0",
         tracking=True,
     )
+    tej_block = fields.Selection(
+        [
+            ("modifier", "Modifier les certificats"),
+            ("annuler", "Annuler les certificats"),
+        ],
+        string="Bloc rectificatif TEJ",
+        default="modifier",
+        help="Utilisé seulement pour un acte rectificatif (1) : ModifierCertificats ou AnnulerCertificats.",
+    )
     state = fields.Selection(
         [
             ("draft", "Brouillon"),
@@ -100,7 +109,10 @@ class RetenueSourceDeclaration(models.Model):
     @api.depends("company_id.vat", "year", "month", "acte_depot")
     def _compute_xml_filename(self):
         for decl in self:
-            matricule = (decl.company_id.vat or "MATRICULE").replace(" ", "").upper()
+            raw = (decl.company_id.vat or "MATRICULE").replace(" ", "").upper()
+            matricule = raw
+            if len(raw) >= 2 and raw[-1].isalpha() and raw[:-1].isdigit():
+                matricule = raw[:-1].zfill(7) + raw[-1]
             decl.xml_filename = "%s-%s-%s-%s.xml" % (
                 matricule,
                 decl.year or "YYYY",
