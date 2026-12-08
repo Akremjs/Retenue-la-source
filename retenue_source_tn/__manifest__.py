@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Retenue à la source (Tunisie)",
-    "version": "20.0.2.0.4",
+    "version": "20.0.2.0.5",
     "category": "Accounting/Localizations",
     "summary": "Retenue à la source clients et fournisseurs - Tunisie",
     "description": """
@@ -23,10 +23,12 @@ Fonctionnement
 * Declaration mensuelle RAS
 * Export XML TEJ (depot manuel sur tej.finances.gov.tn)
 
-Support - AKREM.KHELIFI
------------------------
+Support technique - AKREM.KHELIFI
+--------------------------------
 Email : akremkhelifi07@gmail.com
 WhatsApp : +216 54 444 373
+Site : https://merkago.net
+Delai : 24-48h ouvrables
 """,
     "author": "AKREM.KHELIFI",
     "website": "https://merkago.net",
